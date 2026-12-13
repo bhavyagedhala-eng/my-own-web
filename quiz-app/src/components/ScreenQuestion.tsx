@@ -96,8 +96,8 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
           <span className="absolute -top-1 -right-1 text-2xl animate-spin-slow">✨</span>
         </div>
 
-        {/* Question Header - Single line title */}
-        <h2 className="font-serif-display text-xl sm:text-3xl md:text-4xl font-bold text-stone-800 mb-3 tracking-tight whitespace-nowrap">
+        {/* Question Header */}
+        <h2 className="font-serif-display text-xl sm:text-3xl md:text-4xl font-bold text-stone-800 mb-3 tracking-tight sm:whitespace-nowrap break-words">
           {questionTitle}
         </h2>
 
@@ -108,7 +108,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
         </p>
 
         {/* Buttons Playground Area */}
-        <div className="relative w-full h-36 sm:h-40 flex items-center justify-center">
+        <div className="relative w-full h-36 sm:h-40 flex flex-wrap items-center justify-center gap-3">
           {/* Static YES button */}
           <div className="z-10">
             <button
@@ -152,7 +152,6 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
                   }
                 : {
                     position: 'relative',
-                    marginLeft: '24px',
                   }
             }
             className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-semibold text-sm sm:text-base text-stone-600 bg-white/95 border-2 border-rose-200 shadow-xl hover:shadow-2xl cursor-pointer whitespace-nowrap"

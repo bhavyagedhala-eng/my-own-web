@@ -75,17 +75,17 @@ export const ScreenQuiz: React.FC<ScreenQuizProps> = ({
   };
 
   return (
-    <div className="relative min-h-[90vh] flex flex-col items-center justify-center px-4 py-10">
-      <div className={`w-full mx-auto transition-all duration-300 ${!isCompleted ? 'max-w-2xl' : 'max-w-3xl sm:max-w-4xl lg:max-w-5xl'}`}>
+    <div className="relative flex flex-col items-center justify-start px-4 pt-3 pb-10">
+      <div className={`w-full mx-auto ${!isCompleted ? 'max-w-2xl' : 'max-w-3xl sm:max-w-4xl lg:max-w-5xl'}`}>
         {!isCompleted ? (
-          <div className="card-glass rounded-3xl p-6 sm:p-10 shadow-xl border border-rose-100/90 text-center">
+          <div className="card-glass rounded-3xl p-5 sm:p-10 shadow-xl border border-rose-100/90 text-center">
             {/* Top pill & progress indicator */}
-            <div className="flex items-center justify-between mb-6">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100/80 text-rose-700 text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100/80 text-rose-700 text-xs font-semibold text-left">
+                <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-400 shrink-0" />
                 {quizTitle}
               </span>
-              <span className="text-xs font-bold text-stone-500">
+              <span className="text-xs font-bold text-stone-500 whitespace-nowrap">
                 Kenangan {currentIndex + 1} dari {questions.length}
               </span>
             </div>
@@ -107,9 +107,9 @@ export const ScreenQuiz: React.FC<ScreenQuizProps> = ({
             </div>
 
             {/* Question Card */}
-            <div className="mb-8">
-              <span className="text-4xl mb-2 inline-block animate-float-slow">{currentQ.emoji}</span>
-              <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-stone-800 leading-snug tracking-tight">
+            <div className="mb-6">
+              <span className="text-4xl mb-2 inline-block">{currentQ.emoji}</span>
+              <h3 className="font-serif-display text-xl sm:text-3xl font-bold text-stone-800 leading-snug tracking-tight">
                 {currentQ.question}
               </h3>
             </div>
@@ -122,12 +122,12 @@ export const ScreenQuiz: React.FC<ScreenQuizProps> = ({
                 const isShaking = shakingIdx === idx;
 
                 let buttonStyle =
-                  'bg-white/85 text-stone-700 border-rose-100/90 hover:border-rose-300 hover:bg-rose-50/70 hover:scale-[1.01]';
+                  'bg-white/85 text-stone-700 border-rose-100/90 hover:border-rose-300 hover:bg-rose-50/70';
 
                 if (isSolved) {
                   if (isCorrect) {
                     buttonStyle =
-                      'bg-gradient-to-r from-rose-500 to-pink-500 text-white border-rose-400 shadow-lg shadow-rose-200 scale-[1.02]';
+                      'bg-gradient-to-r from-rose-500 to-pink-500 text-white border-rose-400 shadow-lg shadow-rose-200';
                   } else {
                     buttonStyle = 'bg-stone-50/50 text-stone-400 border-stone-200/60 opacity-50';
                   }
@@ -141,21 +141,21 @@ export const ScreenQuiz: React.FC<ScreenQuizProps> = ({
                     key={idx}
                     disabled={isSolved}
                     onClick={() => handleSelectOption(idx)}
-                    className={`w-full text-left p-4 rounded-2xl border text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-between group cursor-pointer disabled:cursor-default ${buttonStyle} ${
+                    className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border text-sm sm:text-base font-semibold transition-colors duration-200 flex items-center justify-between gap-3 group cursor-pointer disabled:cursor-default ${buttonStyle} ${
                       isShaking ? 'animate-wiggle' : ''
                     }`}
                   >
                     <span>{option}</span>
                     {isSolved ? (
                       isCorrect ? (
-                        <CheckCircle className="w-5 h-5 text-white shrink-0 animate-bounce" />
+                        <CheckCircle className="w-5 h-5 text-white shrink-0" />
                       ) : (
-                        <div className="w-5 h-5" />
+                        <div className="w-5 h-5 shrink-0" />
                       )
                     ) : isTeased ? (
                       <HelpCircle className="w-4 h-4 text-amber-500 shrink-0" />
                     ) : (
-                      <Heart className="w-4 h-4 text-rose-300 group-hover:text-rose-400 group-hover:scale-110 transition-transform shrink-0" />
+                      <Heart className="w-4 h-4 text-rose-300 group-hover:text-rose-400 transition-colors shrink-0" />
                     )}
                   </button>
                 );
@@ -165,9 +165,9 @@ export const ScreenQuiz: React.FC<ScreenQuizProps> = ({
             {/* Playful IF-ELSE Feedback Area */}
             {isSolved ? (
               /* IF BENAR: Sweet Romantic Confirmation */
-              <div className="p-4 rounded-2xl bg-rose-50/95 border border-rose-200 text-rose-800 mb-6 text-sm sm:text-base font-medium animate-in fade-in slide-in-from-bottom-2 duration-300 shadow-xs">
+              <div className="p-4 rounded-2xl bg-rose-50/95 border border-rose-200 text-rose-800 mb-6 text-sm sm:text-base font-medium shadow-xs">
                 <div className="flex items-center justify-center gap-2 mb-1.5 font-bold text-rose-700">
-                  <Heart className="w-4 h-4 text-rose-500 fill-rose-500 animate-pulse" />
+                  <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
                   <span>Tuh Kan Bener! 🥰</span>
                 </div>
                 <p className="text-stone-700">
@@ -176,7 +176,7 @@ export const ScreenQuiz: React.FC<ScreenQuizProps> = ({
               </div>
             ) : lastTeasedText ? (
               /* ELSE: Romantic Teasing Banter */
-              <div className="p-4 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-900 mb-6 text-sm sm:text-base font-medium animate-in fade-in slide-in-from-bottom-2 duration-200 shadow-xs">
+              <div className="p-4 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-900 mb-6 text-sm sm:text-base font-medium shadow-xs">
                 <div className="flex items-center justify-center gap-2 mb-1.5 font-bold text-rose-700">
                   <Sparkles className="w-4 h-4 text-rose-500 fill-rose-400" />
                   <span>Masa Kamu Lupa Sih? 😭</span>
@@ -190,7 +190,7 @@ export const ScreenQuiz: React.FC<ScreenQuizProps> = ({
               <button
                 id="quiz-next-button"
                 onClick={handleNext}
-                className="group inline-flex items-center gap-2 px-8 py-3 rounded-full font-bold text-base text-white bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 shadow-md shadow-rose-200 hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer animate-in zoom-in-95 duration-200"
+                className="group inline-flex items-center gap-2 px-8 py-3 rounded-full font-bold text-base text-white bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 shadow-md shadow-rose-200 hover:shadow-lg active:scale-95 transition-all duration-200 cursor-pointer"
               >
                 <span>
                   {currentIndex < questions.length - 1

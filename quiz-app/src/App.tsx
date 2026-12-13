@@ -81,7 +81,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#fffafa] selection:bg-rose-200 selection:text-rose-900 overflow-x-hidden flex flex-col justify-between">
+    <div className="relative min-h-screen min-h-[100dvh] bg-[#fffafa] selection:bg-rose-200 selection:text-rose-900 overflow-x-clip flex flex-col justify-between">
       {/* Ambient background particles & sparkles */}
       <BackgroundParticles />
       <CursorSparkles />
@@ -117,7 +117,11 @@ export default function App() {
       </header>
 
       {/* Main Content Stage with Smooth Page Transitions */}
-      <main className="relative z-10 flex-1 flex flex-col justify-center max-w-7xl w-full mx-auto">
+      <main
+        className={`relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto ${
+          currentStep === 'quiz' ? 'justify-start pt-2 sm:pt-4' : 'justify-center'
+        }`}
+      >
         <AnimatePresence mode="wait">
           {currentStep === 'cover' && (
             <motion.div
