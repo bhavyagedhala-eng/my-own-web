@@ -41,7 +41,10 @@ export const FloatingBalloons: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-30 overflow-hidden">
+    <div
+      className="fixed inset-0 pointer-events-none z-30 overflow-hidden"
+      style={{ contain: 'strict', transform: 'translateZ(0)' }}
+    >
       {balloons.map((b) => (
         <div
           key={b.id}
@@ -49,6 +52,7 @@ export const FloatingBalloons: React.FC = () => {
           style={{
             left: `${b.left}%`,
             bottom: '-120px',
+            willChange: 'transform, opacity',
             animation: `floatUpward ${b.duration}s cubic-bezier(0.4, 0, 0.2, 1) infinite`,
             animationDelay: `${b.delay}s`,
             opacity: 0.88,

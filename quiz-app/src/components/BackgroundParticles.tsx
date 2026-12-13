@@ -31,7 +31,10 @@ export const BackgroundParticles: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div
+      className="fixed inset-0 pointer-events-none overflow-hidden z-0"
+      style={{ contain: 'strict', transform: 'translateZ(0)' }}
+    >
       {/* Soft warm gradient mesh */}
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-rose-100/60 via-pink-50/70 to-purple-100/50" />
       <div className="absolute top-1/4 -left-20 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl" />
@@ -47,6 +50,7 @@ export const BackgroundParticles: React.FC = () => {
             left: `${p.left}%`,
             top: `${p.top}%`,
             opacity: p.opacity,
+            willChange: 'transform',
             animation: `floatPetal ${p.duration}s infinite linear`,
             animationDelay: `${p.delay}s`,
           }}

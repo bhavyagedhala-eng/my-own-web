@@ -115,7 +115,7 @@ export const ScreenLetter: React.FC<ScreenLetterProps> = ({
   };
 
   return (
-    <div className="relative min-h-[90vh] max-w-3xl mx-auto px-4 py-8">
+    <div className="relative max-w-3xl mx-auto px-4 pt-4 pb-10">
       {/* Subtle upward-floating balloons when final paragraph is revealed */}
       {isFullyRevealed && <FloatingBalloons />}
 
@@ -225,7 +225,7 @@ export const ScreenLetter: React.FC<ScreenLetterProps> = ({
                 className={`font-serif-display text-lg sm:text-2xl md:text-3xl font-bold tracking-tight flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:whitespace-nowrap ${currentPaper.headingClass}`}
               >
                 <span>{activeBlessingTitle}</span>
-                <span className="text-2xl animate-bounce">🥂✨</span>
+                <span className="text-2xl">🥂✨</span>
               </p>
               <p className="text-xs sm:text-sm mt-1 opacity-75 italic">
                 {activeBlessingSubtitle}

@@ -119,7 +119,9 @@ export default function App() {
       {/* Main Content Stage with Smooth Page Transitions */}
       <main
         className={`relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto ${
-          currentStep === 'quiz' ? 'justify-start pt-2 sm:pt-4' : 'justify-center'
+          currentStep === 'quiz' || currentStep === 'letter'
+            ? 'justify-start pt-2 sm:pt-4'
+            : 'justify-center'
         }`}
       >
         <AnimatePresence mode="wait">
