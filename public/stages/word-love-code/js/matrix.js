@@ -12,13 +12,24 @@ letters = letters.split('');
 
 // Setting up the columns
 var fontSize = 10,
-    columns = canvas.width / fontSize;
+    columns = Math.ceil(canvas.width / fontSize);
 
 // Setting up the drops
 var drops = [];
-for (var i = 0; i < columns; i++) {
-    drops[i] = 1;
+function resetDrops() {
+    columns = Math.ceil(canvas.width / fontSize);
+    drops = [];
+    for (var i = 0; i < columns; i++) {
+        drops[i] = 1;
+    }
 }
+resetDrops();
+
+window.addEventListener('resize', function () {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    resetDrops();
+});
 
 // Setting up the draw function
 function draw() {

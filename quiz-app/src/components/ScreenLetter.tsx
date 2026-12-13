@@ -172,7 +172,7 @@ export const ScreenLetter: React.FC<ScreenLetterProps> = ({
             A Letter From The Heart
           </span>
           <h2
-            className={`font-serif-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mt-1 text-center whitespace-nowrap ${currentPaper.headingClass}`}
+            className={`font-serif-display text-xl sm:text-3xl md:text-4xl font-bold tracking-tight mt-1 text-center sm:whitespace-nowrap break-words ${currentPaper.headingClass}`}
           >
             {letterTitle}
           </h2>
@@ -180,7 +180,7 @@ export const ScreenLetter: React.FC<ScreenLetterProps> = ({
         </div>
 
         {/* Salutation */}
-        <div className={`mb-6 text-2xl sm:text-3xl font-bold italic whitespace-nowrap ${currentPaper.headingClass}`}>
+        <div className={`mb-6 text-2xl sm:text-3xl font-bold italic sm:whitespace-nowrap break-words ${currentPaper.headingClass}`}>
           {letterGreeting || `Dearest ${recipientName},`}
         </div>
 
@@ -222,7 +222,7 @@ export const ScreenLetter: React.FC<ScreenLetterProps> = ({
           <div className="mt-10 pt-8 border-t-2 border-current/15 animate-in fade-in duration-1000">
             <div className="text-center sm:text-left mb-6">
               <p
-                className={`font-serif-display text-xl sm:text-2xl md:text-3xl font-bold tracking-tight flex items-center justify-center sm:justify-start gap-2 whitespace-nowrap ${currentPaper.headingClass}`}
+                className={`font-serif-display text-lg sm:text-2xl md:text-3xl font-bold tracking-tight flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:whitespace-nowrap ${currentPaper.headingClass}`}
               >
                 <span>{activeBlessingTitle}</span>
                 <span className="text-2xl animate-bounce">🥂✨</span>

@@ -24,8 +24,8 @@ export const ScreenCover: React.FC<ScreenCoverProps> = ({ cardData, onOpen }) =>
             </div>
           </div>
 
-          {/* Main Title - strictly on 1 straight line */}
-          <h1 className="font-serif-display text-2xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-gradient-rose mb-3 whitespace-nowrap">
+          {/* Main Title - strictly on 1 straight line on sm+ */}
+          <h1 className="font-serif-display text-2xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-gradient-rose mb-3 sm:whitespace-nowrap break-words">
             {cardData.coverTitle}
           </h1>
 

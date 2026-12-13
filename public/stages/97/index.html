@@ -101,11 +101,12 @@
 
         .app-container {
             min-height: 100vh;
+            min-height: 100dvh;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
             box-sizing: border-box;
         }
 
@@ -585,10 +586,11 @@
 
                 if (idx >= 5) {
                     const b = e.currentTarget;
+                    const maxMove = Math.min(175, Math.max(60, window.innerWidth * 0.35));
 
                     gsap.to(b, {
-                        x: (Math.random() - 0.5) * 350,
-                        y: (Math.random() - 0.5) * 350,
+                        x: (Math.random() - 0.5) * maxMove * 2,
+                        y: (Math.random() - 0.5) * maxMove * 2,
                         duration: 0.3
                     });
                 }
@@ -614,9 +616,9 @@
                     <HighResBackground />
                     <FloatingDecor />
 
-                    <div className="text-center animate-pulse px-4 relative z-20">
+                    <div className="text-center animate-pulse px-4 relative z-20 max-w-full">
 
-                        <h1 className="font-main-title text-6xl md:text-9xl text-pink-500 text-glow leading-tight">
+                        <h1 className="font-main-title text-4xl sm:text-6xl md:text-9xl text-pink-500 text-glow leading-tight break-words">
                             HAPPY BIRTHDAY MY HOWKINS
                         </h1>
 
@@ -645,13 +647,13 @@
                     <HighResBackground />
                     <FloatingDecor />
 
-                    <div className="glass-card p-8 md:p-14 rounded-[3rem] text-center max-w-4xl w-full border-white/20 relative z-20">
+                    <div className="glass-card p-6 sm:p-8 md:p-14 rounded-[2rem] sm:rounded-[3rem] text-center max-w-4xl w-full border-white/20 relative z-20">
 
-                        <h1 className="font-main-title text-5xl md:text-8xl text-pink-400 mb-8 text-glow leading-tight">
+                        <h1 className="font-main-title text-4xl sm:text-6xl md:text-8xl text-pink-400 mb-6 sm:mb-8 text-glow leading-tight">
                             Forever &amp; Always
                         </h1>
 
-                        <div className="relative w-full max-w-xs mx-auto mb-10 bg-white/5 p-2 rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-white/10">
+                        <div className="relative w-full max-w-[240px] sm:max-w-xs mx-auto mb-8 sm:mb-10 bg-white/5 p-2 rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-white/10">
 
                             <div className="tape-strip"></div>
 
@@ -684,25 +686,25 @@
                     <HighResBackground />
                     <FloatingDecor />
 
-                    <div className="glass-card max-w-3xl w-full p-8 md:p-14 rounded-[2.5rem] flex flex-col items-center border-white/10 shadow-2xl my-auto relative z-20">
+                    <div className="glass-card max-w-3xl w-full p-5 sm:p-8 md:p-14 rounded-[2rem] sm:rounded-[2.5rem] flex flex-col items-center border-white/10 shadow-2xl my-auto relative z-20">
 
-                        <div className="w-full flex items-center justify-center mb-4">
+                        <div className="w-full flex items-center justify-center mb-3 sm:mb-4">
 
-                            <h1 className="font-main-title text-5xl md:text-7xl text-pink-400 text-center text-glow leading-tight py-2 px-2">
+                            <h1 className="font-main-title text-3xl sm:text-5xl md:text-7xl text-pink-400 text-center text-glow leading-tight py-2 px-2 break-words">
                                 {msg.t}
                             </h1>
 
                         </div>
 
-                        <div className="w-full mb-8 flex items-center justify-center px-2 min-h-[4rem]">
+                        <div className="w-full mb-6 sm:mb-8 flex items-center justify-center px-2 min-h-[3.5rem] sm:min-h-[4rem]">
 
-                            <p className="font-elegant text-lg md:text-xl text-center text-pink-50/90 leading-relaxed max-w-lg">
+                            <p className="font-elegant text-base sm:text-lg md:text-xl text-center text-pink-50/90 leading-relaxed max-w-lg">
                                 <Typer key={msg.s} text={msg.s} />
                             </p>
 
                         </div>
 
-                        <div className="relative w-64 h-64 md:w-80 md:h-80 mb-10 bg-black/40 p-2 shadow-lg transform -rotate-1 hover:rotate-0 transition-all duration-500 group border border-white/10">
+                        <div className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 mb-8 sm:mb-10 bg-black/40 p-2 shadow-lg transform -rotate-1 hover:rotate-0 transition-all duration-500 group border border-white/10">
 
                             <div className="tape-strip"></div>
 

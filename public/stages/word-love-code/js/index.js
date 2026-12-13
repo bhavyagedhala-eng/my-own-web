@@ -13,6 +13,17 @@
 
 
 var S = {
+  getMetrics: function () {
+    var w = window.innerWidth || 1024;
+    if (w >= 900) {
+      return { gap: 13, dotRadius: 5 };
+    }
+    if (w >= 600) {
+      return { gap: 9, dotRadius: 3.5 };
+    }
+    var gap = Math.max(5, Math.floor(w / 62));
+    return { gap: gap, dotRadius: Number((gap * 0.4).toFixed(1)) };
+  },
   init: function () {
     var action = window.location.href,
       i = action.indexOf('?a=');
@@ -385,10 +396,11 @@ S.Color.prototype = {
 
 
 S.Dot = function (x, y) {
+  var r = S.getMetrics ? S.getMetrics().dotRadius : 5;
   this.p = new S.Point({
     x: x,
     y: y,
-    z: 5,
+    z: r,
     a: 1,
     h: 0
   });
@@ -496,15 +508,16 @@ S.Dot.prototype = {
 
 
 S.ShapeBuilder = (function () {
-  var gap = 13,
+  var gap = S.getMetrics().gap,
     shapeCanvas = document.createElement('canvas'),
     shapeContext = shapeCanvas.getContext('2d'),
     fontSize = 500,
     fontFamily = 'Avenir, Helvetica Neue, Helvetica, Arial, sans-serif';
 
   function fit() {
-    shapeCanvas.width = Math.floor(window.innerWidth / gap) * gap;
-    shapeCanvas.height = Math.floor(window.innerHeight / gap) * gap;
+    gap = S.getMetrics().gap;
+    shapeCanvas.width = Math.max(gap, Math.floor(window.innerWidth / gap) * gap);
+    shapeCanvas.height = Math.max(gap, Math.floor(window.innerHeight / gap) * gap);
     shapeContext.fillStyle = 'red';
     shapeContext.textBaseline = 'middle';
     shapeContext.textAlign = 'center';
@@ -593,10 +606,11 @@ S.ShapeBuilder = (function () {
 
     letter: function (l) {
       var s = 0;
+      var widthRatio = window.innerWidth < 600 ? 0.86 : 0.8;
 
       setFontSize(fontSize);
       s = Math.min(fontSize,
-        (shapeCanvas.width / shapeContext.measureText(l).width) * 0.8 * fontSize,
+        (shapeCanvas.width / Math.max(1, shapeContext.measureText(l).width)) * widthRatio * fontSize,
         (shapeCanvas.height / fontSize) * (isNumber(l) ? 1 : 0.45) * fontSize);
       setFontSize(s);
 
@@ -895,18 +909,20 @@ S.Shape = (function () {
         i = 0;
 
       while (n.dots.length > 0) {
+        var dotR = S.getMetrics().dotRadius;
+        var scale = dotR / 5;
         i = Math.floor(Math.random() * n.dots.length);
         dots[d].e = fast ? 0.25 : (dots[d].s ? 0.14 : 0.11);
 
         if (dots[d].s) {
           dots[d].move(new S.Point({
-            z: Math.random() * 20 + 10,
+            z: (Math.random() * 20 + 10) * scale,
             a: Math.random(),
             h: 18
           }));
         } else {
           dots[d].move(new S.Point({
-            z: Math.random() * 5 + 5,
+            z: (Math.random() * 5 + 5) * scale,
             h: fast ? 18 : 30
           }));
         }
@@ -916,7 +932,7 @@ S.Shape = (function () {
           x: n.dots[i].x + cx,
           y: n.dots[i].y + cy,
           a: 1,
-          z: 5,
+          z: dotR,
           h: 0
         }));
 
@@ -925,9 +941,10 @@ S.Shape = (function () {
       }
 
       for (var i = d; i < dots.length; i++) {
+        var idleScale = S.getMetrics().dotRadius / 5;
         if (dots[i].s) {
           dots[i].move(new S.Point({
-            z: Math.random() * 20 + 10,
+            z: (Math.random() * 20 + 10) * idleScale,
             a: Math.random(),
             h: 20
           }));
@@ -938,7 +955,7 @@ S.Shape = (function () {
             x: Math.random() * a.w,
             y: Math.random() * a.h,
             a: 0.3, //.4
-            z: Math.random() * 4,
+            z: Math.max(1, Math.random() * 4 * idleScale),
             h: 0
           }));
         }
