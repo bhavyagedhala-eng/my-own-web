@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>🌹HOWKINS</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌹</text></svg>">
+
+    <meta name="description" content="A single div transforms into a beautiful blooming 3D rose.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@500;700&family=Fira+Code:wght@500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="vignette"></div>
+
+    <div class="spotlight"></div>
+
+    <div class="ambient-light" id="ambientLight"></div>
+
+    <!-- Opening Screen -->
+    <div class="trigger-overlay" id="triggerOverlay">
+
+        <div class="glass-card">
+
+            <div class="card-glow"></div>
+
+            <div class="rose-icon">🌹</div>
+
+            <h2 class="title">MEASURING ..😁❤️💕</h2>
+
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+
+            <p class="status-text" id="statusText">
+                haha😍...
+            </p>
+
+            <button class="start-button" id="startButton" disabled>
+                <span class="btn-text">Tap to open my heart</span>
+                <span class="btn-shine"></span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Rose Animation Scene -->
+    <div class="scene">
+
+        <div class="rose-wrapper" id="roseWrapper">
+
+            <div class="stem-group">
+
+                <div class="stem" id="stem">
+                    <div class="stem-highlight"></div>
+                </div>
+
+                <div class="thorn thorn-1" id="thorn1"></div>
+
+                <div class="thorn thorn-2" id="thorn2"></div>
+
+                <div class="leaf leaf-left" id="leafLeft">
+                    <div class="leaf-vein"></div>
+                </div>
+
+                <div class="leaf leaf-right" id="leafRight">
+                    <div class="leaf-vein"></div>
+                </div>
+
+            </div>
+
+            <div class="calyx" id="calyx"></div>
+
+            <div class="rose-head" id="roseHead">
+
+                <div class="rose-glow"></div>
+
+                <div class="rose-glow-inner"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Final Love Message -->
+    <div class="end-text" id="endText">
+
+        <p
+            class="tagline"
+            id="tagline"
+            style="
+                display: inline-block;
+                padding: 14px 30px;
+                border-radius: 999px;
+                background: #FFE4ED;
+                border: 2px solid #F4A6C1;
+                color: #A9446D;
+                font-family: 'Playfair Display', serif;
+                font-size: 15px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-align: center;
+                box-shadow: 0 5px 18px rgba(244,143,177,0.3);
+                cursor: pointer;
+                transition: all 0.35s ease;
+            "
+            onmouseover="
+                this.style.background='#F8BBD0';
+                this.style.transform='scale(1.05)';
+                this.style.boxShadow='0 8px 25px rgba(244,143,177,0.5)';
+            "
+            onmouseout="
+                this.style.background='#FFE4ED';
+                this.style.transform='scale(1)';
+                this.style.boxShadow='0 5px 18px rgba(244,143,177,0.3)';
+            "
+        >
+            🌷 THIS ROSE ISN'T EVEN 1 / ∞ PART OF MY LOVE ♡
+        </p>
+
+        <span class="rose-emoji">🌹</span>
+
+        <button class="start-button end-quiz-button" id="quizNextButton" type="button" disabled>
+            <span class="btn-text">There is a small quiz for you ❤️</span>
+            <span class="btn-shine"></span>
+        </button>
+
+    </div>
+
+    <!-- Falling Rose Petals -->
+    <div id="fallingPetals"></div>
+
+    <!-- JavaScript -->
+    <script src="../../shared/journey-bridge.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

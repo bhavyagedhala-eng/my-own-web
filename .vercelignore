@@ -1,0 +1,6 @@
+node_modules
+quiz-app/node_modules
+dist
+public/stages/forever-cards-anniversary
+.git
+.vercel

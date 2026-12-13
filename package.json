@@ -1,0 +1,19 @@
+{
+  "name": "my-own-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "vite --host",
+    "build": "node scripts/build.mjs",
+    "preview": "node server.mjs",
+    "build:quiz": "npm --prefix quiz-app run build"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "vite": "^6.2.3"
+  }
+}
